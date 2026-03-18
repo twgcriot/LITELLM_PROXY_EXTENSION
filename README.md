@@ -62,6 +62,12 @@ A web UI to try prompts and view Prisma AIRS responses:
 
 Open http://localhost:5001 in your browser.
 
+Shutdown both servers:
+
+```bash
+./shutdown.sh
+```
+
 ## Test
 
 Run the test script (requires proxy to be running):
