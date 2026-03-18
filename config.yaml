@@ -1,0 +1,25 @@
+model_list:
+  - model_name: gemma3
+    litellm_params:
+      model: ollama/gemma3:1b
+      api_base: http://localhost:11434
+
+# Prisma AIRS guardrails - scan every request (pre_call) and response (post_call)
+# Credentials loaded from cursor.env: PANW_PRISMA_AIRS_API_KEY, PANW_PRISMA_AIRS_PROFILE_NAME
+guardrails:
+  - guardrail_name: "panw-prisma-airs-request"
+    litellm_params:
+      guardrail: panw_prisma_airs
+      mode: "pre_call"
+      api_key: os.environ/PANW_PRISMA_AIRS_API_KEY
+      profile_name: os.environ/PANW_PRISMA_AIRS_PROFILE_NAME
+      api_base: "https://service.api.aisecurity.paloaltonetworks.com"
+      default_on: true
+  - guardrail_name: "panw-prisma-airs-response"
+    litellm_params:
+      guardrail: panw_prisma_airs
+      mode: "post_call"
+      api_key: os.environ/PANW_PRISMA_AIRS_API_KEY
+      profile_name: os.environ/PANW_PRISMA_AIRS_PROFILE_NAME
+      api_base: "https://service.api.aisecurity.paloaltonetworks.com"
+      default_on: true
